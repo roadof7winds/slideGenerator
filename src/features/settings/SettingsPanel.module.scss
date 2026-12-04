@@ -1,0 +1,86 @@
+@use '../../styles/vars' as *;
+@use '../../styles/ui';
+
+.card {
+  @include ui.card;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  @include ui.title;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: $muted;
+
+  input[type='range'] {
+    accent-color: $primary;
+  }
+}
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $text;
+
+  input {
+    width: 44px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid $border;
+    border-radius: 6px;
+    background: none;
+  }
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: $muted;
+  text-decoration: underline;
+}
+
+.segmented {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid $border;
+  border-radius: 8px;
+  overflow: hidden;
+
+  button {
+    padding: 6px 14px;
+    border: none;
+    background: $panel-2;
+  }
+
+  .active {
+    background: $primary;
+    color: #111;
+    font-weight: 600;
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    accent-color: $primary;
+  }
+}
+
+.input {
+  padding: 8px 10px;
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: $bg;
+}

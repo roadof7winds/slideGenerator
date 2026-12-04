@@ -1,0 +1,29 @@
+@use '../../styles/vars' as *;
+
+.warning {
+  margin: 0 $gap $gap;
+  padding: 16px 20px;
+  border: 2px solid $danger;
+  border-radius: $radius;
+  background: rgba($danger, 0.12);
+  color: $text;
+
+  strong {
+    color: $danger;
+  }
+
+  ul {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}

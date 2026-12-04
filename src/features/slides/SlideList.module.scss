@@ -1,0 +1,179 @@
+@use '../../styles/vars' as *;
+@use '../../styles/ui';
+
+.section {
+  @include ui.card;
+}
+
+.title {
+  @include ui.title;
+}
+
+.empty {
+  margin: 0;
+  color: $muted;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 24px 150px 1fr;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $panel-2;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+
+.over {
+  border-color: $primary;
+  box-shadow: 0 0 0 1px $primary;
+}
+
+.dragging {
+  opacity: 0.4;
+}
+
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: $muted;
+  font-size: 18px;
+  cursor: grab;
+  user-select: none;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: $text;
+  }
+}
+
+.thumb {
+  align-self: start;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.type {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba($primary, 0.15);
+  color: $primary;
+  font-size: 12px;
+}
+
+.remove {
+  @include ui.button;
+  margin-left: auto;
+  padding: 4px 10px;
+
+  &:hover:not(:disabled) {
+    border-color: $danger;
+    color: $danger;
+  }
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.button {
+  @include ui.button;
+  padding: 5px 12px;
+}
+
+.dropHint {
+  color: $muted;
+  font-size: 12px;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 10px;
+  color: $muted;
+  font-size: 13px;
+
+  input {
+    accent-color: $primary;
+  }
+}
+
+.tone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $muted;
+  font-size: 13px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid $border;
+  border-radius: 8px;
+  overflow: hidden;
+
+  button {
+    padding: 4px 12px;
+    border: none;
+    background: $panel;
+    color: $text;
+  }
+
+  .active {
+    background: $primary;
+    color: #111;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 560px) {
+  .card {
+    grid-template-columns: 24px 1fr;
+  }
+
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .slider {
+    grid-template-columns: 1fr;
+  }
+}

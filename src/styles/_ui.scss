@@ -1,0 +1,39 @@
+@use 'vars' as *;
+
+@mixin card {
+  padding: $gap;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background: $panel;
+}
+
+@mixin button {
+  padding: 7px 14px;
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: $panel-2;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    border-color: $muted;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+@mixin primary-button {
+  @include button;
+  border-color: $primary;
+  background: $primary;
+  color: #111;
+  font-weight: 600;
+}
+
+@mixin title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+}

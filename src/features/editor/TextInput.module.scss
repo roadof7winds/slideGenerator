@@ -1,0 +1,36 @@
+@use '../../styles/vars' as *;
+@use '../../styles/ui';
+
+.card {
+  @include ui.card;
+}
+
+.title {
+  @include ui.title;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  padding: 14px;
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: $bg;
+  font: 15px/1.55 ui-monospace, Consolas, monospace;
+  resize: vertical;
+
+  &:focus {
+    outline: 2px solid rgba($primary, 0.5);
+    outline-offset: 1px;
+  }
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: $muted;
+
+  code {
+    color: $text;
+  }
+}

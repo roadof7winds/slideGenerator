@@ -1,0 +1,43 @@
+@use './styles/vars' as *;
+
+.app {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: $gap;
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  span {
+    color: $muted;
+  }
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: $gap;
+  padding: 0 $gap $gap;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+}
