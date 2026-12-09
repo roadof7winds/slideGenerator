@@ -7,6 +7,9 @@ export const DEFAULT_SETTINGS = {
   emptyBg: 'black',
   uniformSize: true,
   paraGap: 0.35, // доля от размера шрифта
+  coverFontSize: 75,
+  coverPositionX: 0,
+  coverPositionY: 0,
 };
 
 export const DEFAULT_TEXT = `#обложка

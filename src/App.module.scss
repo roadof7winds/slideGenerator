@@ -1,4 +1,5 @@
 @use './styles/vars' as *;
+@use './styles/ui';
 
 .app {
   max-width: 1500px;
@@ -21,12 +22,36 @@
   }
 }
 
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 $gap;
+  margin-bottom: $gap;
+  border-bottom: 1px solid $border;
+
+  button {
+    @include ui.button;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .activeTab {
+    border-color: $primary;
+    background: $primary;
+    color: #111;
+    font-weight: 600;
+  }
+}
+
 .main {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: $gap;
   padding: 0 $gap $gap;
   align-items: start;
+}
+
+.libraryMain {
+  padding: 0 $gap $gap;
 }
 
 .column {

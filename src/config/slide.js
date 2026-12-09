@@ -9,9 +9,9 @@ export const TEXT_BOTTOM = SLIDE_H - SAFE_BOTTOM;
 
 // Зона текста для каждого типа слайда, размеры шрифта — базовые (px)
 export const LAYOUTS = {
-  cover: { top: 500, bottom: TEXT_BOTTOM, align: 'end', min: 40, max: 150 },
-  thesis: { top: 560, bottom: TEXT_BOTTOM, align: 'end', min: 30, max: 74 },
-  finale: { top: 180, bottom: TEXT_BOTTOM, align: 'center', min: 36, max: 100 },
+  cover: { top: 500, bottom: TEXT_BOTTOM, align: 'end', min: 20, max: 75 },
+  thesis: { top: 560, bottom: TEXT_BOTTOM, align: 'end', min: 15, max: 37 },
+  finale: { top: 180, bottom: TEXT_BOTTOM, align: 'center', min: 18, max: 50 },
 };
 
 // Полоса с номером и ником вверху

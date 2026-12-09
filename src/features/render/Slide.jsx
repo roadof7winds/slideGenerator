@@ -8,17 +8,26 @@ import { textColorFor } from './tone';
 import { useFitText } from './useFitText';
 import s from './Slide.module.scss';
 
-const textRect = (top, height) => ({ x: SAFE_X, y: top, w: SLIDE_W - SAFE_X * 2, h: height });
+const textRect = (top, height, xOffset = 0) => ({
+  x: SAFE_X + xOffset,
+  y: top,
+  w: SLIDE_W - SAFE_X * 2,
+  h: height,
+});
 
 // Слайд в натуральную величину 1080×1350 — он же уходит в PNG
 export const Slide = forwardRef(function Slide({ block, meta, index, total, settings }, ref) {
   const { status } = useFonts();
   const layout = LAYOUTS[block.type];
-  const contentKey = useMemo(() => `${status}|${block.type}|${JSON.stringify(block.lines)}`, [status, block]);
-  const { cap, report } = useSizeSync();
   const isCover = block.type === 'cover';
+  const contentKey = useMemo(
+    () => `${status}|${block.type}|${JSON.stringify(block.lines)}|${isCover ? `${settings.coverPositionX}|${settings.coverPositionY}` : ''}`,
+    [status, block, isCover, settings.coverPositionX, settings.coverPositionY],
+  );
+  const { cap, report } = useSizeSync();
+  const fitLayout = isCover ? { ...layout, max: settings.coverFontSize } : layout;
   const { zoneRef, contentRef, fontSize, natural, box: fitBox } = useFitText(
-    layout,
+    fitLayout,
     contentKey,
     isCover ? null : cap,
     settings.paraGap,
@@ -26,16 +35,17 @@ export const Slide = forwardRef(function Slide({ block, meta, index, total, sett
   const box = fitBox ?? { top: layout.top, height: layout.bottom - layout.top };
 
   useEffect(() => {
-    if (natural) report(meta.id, natural);
-  }, [natural, meta.id, report]);
+    if (natural && !isCover) report(meta.id, natural);
+  }, [isCover, natural, meta.id, report]);
 
   const { photo, posX, posY, zoom } = meta;
   const nick = settings.showNick ? settings.nick.trim() : '';
-  const showMeta = settings.showNumbers || Boolean(nick);
+  const showNumber = settings.showNumbers && !isCover;
+  const showMeta = showNumber || Boolean(nick);
 
   const autoColor = useMemo(
-    () => textColorFor(meta, textRect(box.top, box.height), settings.emptyBg),
-    [meta, box.top, box.height, settings.emptyBg],
+    () => textColorFor(meta, textRect(box.top, box.height, isCover ? settings.coverPositionX : 0), settings.emptyBg),
+    [meta, box.top, box.height, isCover, settings.coverPositionX, settings.emptyBg],
   );
   const textColor = meta.tone === 'auto' ? autoColor : meta.tone;
 
@@ -73,7 +83,7 @@ export const Slide = forwardRef(function Slide({ block, meta, index, total, sett
       {showMeta && (
         <div className={s.meta} style={{ color: TEXT_COLORS[metaColor] }}>
           <span>{nick}</span>
-          <span>{settings.showNumbers ? `${index + 1}/${total}` : ''}</span>
+          <span>{showNumber ? `${index + 1}/${total}` : ''}</span>
         </div>
       )}
 
@@ -81,8 +91,12 @@ export const Slide = forwardRef(function Slide({ block, meta, index, total, sett
         ref={zoneRef}
         className={`${s.zone} ${s[block.type]}`}
         style={{
-          top: layout.top,
+          top: layout.top + (isCover ? settings.coverPositionY : 0),
           height: layout.bottom - layout.top,
+          ...(isCover && {
+            left: SAFE_X + settings.coverPositionX,
+            right: SAFE_X - settings.coverPositionX,
+          }),
           fontSize,
           '--para-gap': `${fontSize * settings.paraGap}px`,
           color: TEXT_COLORS[textColor],

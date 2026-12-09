@@ -68,6 +68,10 @@ $safe-x: 80px;
 
 // Обложка: крупный заголовок, акцентные слова заметно крупнее
 .cover {
+  .accent {
+    font-family: 'SG Cover Accent', serif;
+  }
+
   .title {
     font-size: 1em;
     line-height: 1.05;

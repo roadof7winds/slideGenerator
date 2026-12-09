@@ -43,6 +43,42 @@ export function SettingsPanel({ settings, onChange }) {
         />
       </label>
 
+      <label className={s.row}>
+        <span>Максимальный размер шрифта обложки: {settings.coverFontSize} px</span>
+        <input
+          type="range"
+          min="20"
+          max="150"
+          step="1"
+          value={settings.coverFontSize}
+          onChange={(e) => onChange({ coverFontSize: Number(e.target.value) })}
+        />
+      </label>
+
+      <label className={s.row}>
+        <span>Положение обложки по горизонтали: {settings.coverPositionX} px</span>
+        <input
+          type="range"
+          min="-80"
+          max="80"
+          step="1"
+          value={settings.coverPositionX}
+          onChange={(e) => onChange({ coverPositionX: Number(e.target.value) })}
+        />
+      </label>
+
+      <label className={s.row}>
+        <span>Положение обложки по вертикали: {settings.coverPositionY} px</span>
+        <input
+          type="range"
+          min="-350"
+          max="100"
+          step="1"
+          value={settings.coverPositionY}
+          onChange={(e) => onChange({ coverPositionY: Number(e.target.value) })}
+        />
+      </label>
+
       <div className={s.row}>
         <span>Фон слайда без фото</span>
         <div className={s.segmented}>
