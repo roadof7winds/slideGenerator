@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Генератор слайдов",
+  "short_name": "Слайды",
+  "description": "Создавайте слайды для Instagram-каруселей прямо в браузере.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
